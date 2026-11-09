@@ -83,8 +83,8 @@ class BatchCollator(object):
         for col, idx in self.column_index.items():
             if col in all_cols:
                 batch_dict[col] = batch_tensor[:, idx]
-        batch_seqs = batch_dict["item_seq"][:, -self.max_len:]
-        del batch_dict["item_seq"]
+        batch_seqs = batch_dict["hist_seq"][:, -self.max_len:]
+        del batch_dict["hist_seq"]
         mask = (batch_seqs > 0).float() # zeros for masked positions
         item_index = batch_dict["item_id"].numpy().reshape(-1, 1)
         del batch_dict["item_id"]

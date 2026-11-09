@@ -68,11 +68,10 @@ if __name__ == '__main__':
     model.count_parameters() # print number of parameters used in model
 
     params["data_loader"] = MMCTRDataLoader
-    train_gen, valid_gen = RankDataLoader(feature_map, stage='train', **params).make_iterator()
     model.load_weights(model.checkpoint)
 
     logging.info('Test scoring...')
-    test_gen = RankDataLoader(feature_map, stage='test', **params).make_iterator()
+    test_gen = RankDataLoader(feature_map, stage='test', **params)
     test_pred = model.predict(test_gen)
     ans = pd.DataFrame({"ID": range(test_pred.shape[0]),
                         "Task1": test_pred})

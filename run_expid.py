@@ -66,7 +66,7 @@ if __name__ == '__main__':
     model.count_parameters() # print number of parameters used in model
 
     params["data_loader"] = MMCTRDataLoader
-    train_gen, valid_gen = RankDataLoader(feature_map, stage='train', **params).make_iterator()
+    train_gen, valid_gen = RankDataLoader(feature_map, stage='train', **params)
     model.fit(train_gen, validation_data=valid_gen, **params)
 
     logging.info('****** Validation evaluation ******')

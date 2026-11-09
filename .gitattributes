@@ -1,0 +1,2 @@
+# 本版按原样存储(CRLF blob)。后续优化:改为 '* text=auto eol=lf' 并执行 git add --renormalize .
+* -text
